@@ -1,0 +1,89 @@
+<!-- contact.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Systemx CRM - Contact</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans min-h-screen">
+  <!-- Header -->
+  <header class="bg-white shadow p-6 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <h1 class="text-3xl font-extrabold text-teal-700 tracking-tight">Systemx CRM</h1>
+      <nav class="space-x-6 text-base">
+        <a href="index.html" class="hover:text-teal-600 font-medium transition">Home</a>
+        <a href="admin-panel.html" class="hover:text-teal-600 font-medium transition">Admin Panel</a>
+        <a href="dashboard.html" class="hover:text-teal-600 font-medium transition">Dashboard</a>
+        <a href="mobile-app.html" class="hover:text-teal-600 font-medium transition">Mobile App</a>
+        <a href="contact.html" class="text-teal-700 font-bold transition">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contact Form Section -->
+  <main class="flex flex-col items-center justify-center min-h-[80vh] mt-16">
+    <form class="bg-white shadow-md rounded px-8 pt-6 pb-8 w-full max-w-lg">
+      <h2 class="text-3xl font-bold text-teal-700 mb-6 text-center">Contact Us</h2>
+      <div class="mb-4">
+        <label class="block text-gray-700 text-sm font-bold mb-2" for="name">
+          Name
+        </label>
+        <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700" id="name" type="text" placeholder="Your Name">
+      </div>
+      <div class="mb-4">
+        <label class="block text-gray-700 text-sm font-bold mb-2" for="email">
+          Email
+        </label>
+        <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700" id="email" type="email" placeholder="Your Email">
+      </div>
+      <div class="mb-6">
+        <label class="block text-gray-700 text-sm font-bold mb-2" for="message">
+          Message
+        </label>
+        <textarea class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700" id="message" rows="4" placeholder="Your Message"></textarea>
+      </div>
+      <div class="flex items-center justify-center">
+        <button class="bg-teal-600 hover:bg-teal-700 text-black font-bold py-2 px-6 rounded border-4 border-teal-700 shadow-md" type="submit">
+          Send Message
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white rounded-none shadow-xl p-10 mt-16 mb-0 w-full min-h-[40vh] flex flex-col justify-center items-center">
+    <h3 class="text-3xl font-bold text-teal-700 mb-8 flex items-center justify-center gap-3">
+      <!-- Icon: User Group -->
+      <svg xmlns="http://www.w3.org/2000/svg" class="inline w-8 h-8 text-teal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m9-7a4 4 0 11-8 0 4 4 0 018 0zm6 8v2a2 2 0 01-2 2h-6a2 2 0 01-2-2v-2a6 6 0 0112 0z" />
+      </svg>
+      Contact Information
+    </h3>
+    <div class="flex flex-col md:flex-row items-center justify-center gap-16 w-full max-w-3xl">
+      <div class="flex items-center gap-4 text-xl text-teal-700 mb-6 md:mb-0">
+        <!-- Icon: Phone -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-teal-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H5a2 2 0 01-2-2V5zm0 12a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H5a2 2 0 01-2-2v-2zm12-12a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zm0 12a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+        </svg>
+        <span class="font-semibold">Phone & WhatsApp:</span>
+        <a href="tel:+919967649777" class="underline hover:text-teal-900 font-semibold">+91 9967649777</a>
+      </div>
+      <div class="flex items-center gap-4 text-xl text-teal-700">
+        <!-- Icon: Mail -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-teal-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12H8m8 0a4 4 0 01-8 0m8 0V8a4 4 0 00-8 0v4m8 0v4a4 4 0 01-8 0v-4" />
+        </svg>
+        <span class="font-semibold">Email:</span>
+        <a href="mailto:info@systemx.co.in" class="underline hover:text-teal-900 font-semibold">info@systemx.co.in</a>
+      </div>
+    </div>
+    <div class="mt-10 text-center text-gray-500 text-base w-full">
+      &copy; 2025 Systemx CRM. All rights reserved.
+    </div>
+  </footer>
+</body>
+</html>
+
+<!-- Next up: Users, Leads, Orgs, Permissions, etc. in sidebar structure -->

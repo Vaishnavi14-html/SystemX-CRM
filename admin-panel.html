@@ -1,0 +1,166 @@
+<!-- index.html -->
+<!-- [Already updated above] -->
+
+<!-- admin-panel.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Systemx CRM - Admin Panel</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    .fade-in-left, .fade-in-right {
+      opacity: 0;
+      transform: translateX(60px);
+      transition: opacity 0.8s cubic-bezier(.4,0,.2,1), transform 0.8s cubic-bezier(.4,0,.2,1);
+    }
+    .fade-in-left {
+      transform: translateX(-60px);
+    }
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(60px);
+      transition: opacity 0.8s cubic-bezier(.4,0,.2,1), transform 0.8s cubic-bezier(.4,0,.2,1);
+    }
+    .visible {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans">
+  <header class="bg-white shadow p-6 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <h1 class="text-3xl font-extrabold text-teal-700 tracking-tight">Systemx CRM</h1>
+      <nav class="space-x-6 text-base">
+        <a href="index.html" class="hover:text-teal-600 font-medium transition">Home</a>
+        <a href="admin-panel.html" class="text-teal-700 font-bold transition">Admin Panel</a>
+        <a href="dashboard.html" class="hover:text-teal-600 font-medium transition">Dashboard</a>
+        <a href="mobile-app.html" class="hover:text-teal-600 font-medium transition">Mobile App</a>
+        <a href="contact.html" class="hover:text-teal-600 font-medium transition">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-0 py-12">
+    <!-- Hero Section with full width background image and overlay -->
+    <section class="relative w-full min-h-[350px] flex items-center justify-center mb-24">
+      <img src="https://media.istockphoto.com/id/1266953148/photo/beautiful-female-data-scientist-works-on-personal-computer-wearing-a-headset-in-big.jpg?s=612x612&w=0&k=20&c=dzol349681od9b_MxefnHXhwml2UVDfHoC4oYB84LKU=" alt="Admin Panel Hero" class="absolute inset-0 w-full h-full object-cover opacity-50 pointer-events-none select-none">
+      <div class="absolute inset-0 bg-teal-900 bg-opacity-60"></div>
+      <div class="relative z-10 max-w-3xl mx-auto text-center py-16 px-4 fade-in-up">
+        <h2 class="text-5xl font-extrabold text-black mb-6 leading-tight drop-shadow-lg">
+          Admin Panel <span class="bg-teal-100 text-teal-700 px-2 rounded">Overview</span>
+        </h2>
+        <p class="text-xl text-black mb-8 drop-shadow">
+          Powerful web-based admin panel for managing users, leads, permissions, and generating insightful reports.
+        </p>
+        <a href="dashboard.html" class="inline-block bg-white text-teal-700 px-10 py-4 rounded-lg shadow-lg hover:bg-teal-600 hover:text-white transition text-xl font-bold border-2 border-teal-600">
+          Go to Dashboard
+        </a>
+      </div>
+    </section>
+
+    <!-- User Management & Role-Based Access -->
+    <section class="flex flex-col md:flex-row items-center gap-10 mb-20 fade-in-up">
+      <div class="md:w-1/2 bg-teal-50 rounded-2xl p-10 shadow flex flex-col justify-center">
+        <h3 class="text-3xl font-bold text-teal-700 mb-6">User Management & Role-Based Access</h3>
+        <ul class="space-y-4 text-lg text-gray-800">
+          <li>Create and manage user accounts</li>
+          <li>Assign roles: Admin, Manager, Sales Executive</li>
+          <li>Control mobile access</li>
+          <li>Assign managers for hierarchy</li>
+        </ul>
+      </div>
+      <div class="md:w-1/2 flex items-center justify-center">
+        <img src="https://plus.unsplash.com/premium_photo-1661281350976-59b9514e5364?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8Q1JNfGVufDB8fDB8fHww" alt="User Management" class="rounded-2xl shadow-xl opacity-70">
+      </div>
+    </section>
+
+    <!-- Assign Leads to Sales Executives -->
+    <section class="flex flex-col md:flex-row-reverse items-center gap-10 mb-20 fade-in-left">
+      <div class="md:w-1/2 bg-teal-50 rounded-2xl p-10 shadow flex flex-col justify-center">
+        <h3 class="text-3xl font-bold text-teal-700 mb-6">Assign Leads to Sales Executives</h3>
+        <ul class="space-y-4 text-lg text-gray-800">
+          <li>Direct assignment from the lead list</li>
+          <li>Integration with user roles</li>
+          <li>Accountability and fair distribution</li>
+        </ul>
+      </div>
+      <div class="md:w-1/2 flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fHNhbGVzfGVufDB8fDB8fHww" alt="Assign Leads" class="rounded-2xl shadow-xl opacity-70">
+      </div>
+    </section>
+
+    <!-- Reporting Section -->
+    <section class="flex flex-col md:flex-row items-center gap-10 mb-20 fade-in-up">
+      <div class="md:w-1/2 bg-teal-50 rounded-2xl p-10 shadow flex flex-col justify-center">
+        <h3 class="text-3xl font-bold text-teal-700 mb-6">Comprehensive Reporting</h3>
+        <ul class="space-y-4 text-lg text-gray-800">
+          <li>Filter by date, status, user, customer</li>
+          <li>Track callbacks and detailed history</li>
+        </ul>
+      </div>
+      <div class="md:w-1/2 flex items-center justify-center">
+        <img src="https://plus.unsplash.com/premium_photo-1723489205718-c4cb5332d275?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fHJlcG9ydGluZ3xlbnwwfHwwfHx8MA%3D%3D" alt="Reporting" class="rounded-2xl shadow-xl opacity-70">
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="bg-white rounded-2xl shadow-xl p-10 mb-20 fade-in-up">
+      <h3 class="text-3xl font-bold text-teal-700 mb-6">Ready to Manage Your Team Efficiently?</h3>
+      <p class="text-lg text-gray-700 mb-6">Experience the power of Systemx CRM Admin Panel for streamlined user, lead, and report management.</p>
+      <a href="contact.html" class="inline-block bg-teal-600 text-black px-8 py-3 rounded-lg shadow-lg hover:bg-teal-700 transition text-lg font-semibold">Contact Us</a>
+    </section>
+  </main>
+
+ 
+  <script>
+    // Scroll-based fade-in animation
+    function revealOnScroll() {
+      const reveals = document.querySelectorAll('.fade-in-left, .fade-in-right, .fade-in-up');
+      for (const el of reveals) {
+        const windowHeight = window.innerHeight;
+        const elementTop = el.getBoundingClientRect().top;
+        if (elementTop < windowHeight - 60) {
+          el.classList.add('visible');
+        }
+      }
+    }
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('DOMContentLoaded', revealOnScroll);
+  </script>
+  <footer class="bg-white rounded-none shadow-xl p-10 mt-16 mb-0 w-full min-h-[40vh] flex flex-col justify-center items-center">
+  <h3 class="text-3xl font-bold text-teal-700 mb-8 flex items-center justify-center gap-3">
+    <!-- Icon: User Group -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="inline w-8 h-8 text-teal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m9-7a4 4 0 11-8 0 4 4 0 018 0zm6 8v2a2 2 0 01-2 2h-6a2 2 0 01-2-2v-2a6 6 0 0112 0z" />
+    </svg>
+    Contact Information
+  </h3>
+  <div class="flex flex-col md:flex-row items-center justify-center gap-16 w-full max-w-3xl">
+    <div class="flex items-center gap-4 text-xl text-teal-700 mb-6 md:mb-0">
+      <!-- Icon: Phone -->
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-teal-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H5a2 2 0 01-2-2V5zm0 12a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H5a2 2 0 01-2-2v-2zm12-12a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zm0 12a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+      </svg>
+      <span class="font-semibold">Phone & WhatsApp:</span>
+      <a href="tel:+919967649777" class="underline hover:text-teal-900 font-semibold">+91 9967649777</a>
+    </div>
+    <div class="flex items-center gap-4 text-xl text-teal-700">
+      <!-- Icon: Mail -->
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-teal-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12H8m8 0a4 4 0 01-8 0m8 0V8a4 4 0 00-8 0v4m8 0v4a4 4 0 01-8 0v-4" />
+      </svg>
+      <span class="font-semibold">Email:</span>
+      <a href="mailto:info@systemx.co.in" class="underline hover:text-teal-900 font-semibold">info@systemx.co.in</a>
+    </div>
+  </div>
+  <div class="mt-10 text-center text-gray-500 text-base w-full">
+    &copy; 2025 Systemx CRM. All rights reserved.
+  </div>
+</footer>
+</body>
+</html>
+
+<!-- mobile-app.html and contact.html next, followed by sidebar pages: Users, Leads, etc. -->

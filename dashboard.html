@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Systemx CRM – Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link
+    href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+    rel="stylesheet"
+  />
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    /* Fade-in classes start all elements at opacity:0 */
+    .fade-in-left, .fade-in-right {
+      opacity: 0;
+      transform: translateX(60px);
+      transition: opacity 0.8s cubic-bezier(.4,0,.2,1),
+                  transform 0.8s cubic-bezier(.4,0,.2,1);
+    }
+    .fade-in-left {
+      transform: translateX(-60px);
+    }
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(60px);
+      transition: opacity 0.8s cubic-bezier(.4,0,.2,1),
+                  transform 0.8s cubic-bezier(.4,0,.2,1);
+    }
+    /* Once .visible is added, opacity→1 and transform→none */
+    .visible {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    }
+    .sidebar {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #f0fdfa 0%, #e0f2fe 100%);
+      font-family: inherit;
+    }
+    .highlight-purple {
+      background-color: #eceafe;
+      color: #5f3dc4;
+    }
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1.25rem;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #0f172a;
+      letter-spacing: 0.01em;
+      transition: background 0.2s, color 0.2s;
+      text-decoration: none;
+    }
+    .sidebar a.font-bold {
+      background: #f1f5f9;
+      color: #0ea5e9;
+      font-weight: 700;
+    }
+    .sidebar a:hover {
+      background: #ccfbf1;
+      color: #0f766e;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans">
+  <!-- Header -->
+  <header class="bg-white shadow p-6 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <h1 class="text-3xl font-extrabold text-teal-700 tracking-tight">
+        Systemx CRM
+      </h1>
+      <nav class="space-x-6 text-base">
+        <a href="index.html" class="hover:text-teal-600 font-medium transition"
+          >Home</a
+        >
+        <a
+          href="admin-panel.html"
+          class="hover:text-teal-600 font-medium transition"
+          >Admin Panel</a
+        >
+        <a
+          href="dashboard.html"
+          class="text-teal-700 font-bold transition"
+          >Dashboard</a
+        >
+        <a
+          href="mobile-app.html"
+          class="hover:text-teal-600 font-medium transition"
+          >Mobile App</a
+        >
+        <a
+          href="contact.html"
+          class="hover:text-teal-600 font-medium transition"
+          >Contact</a
+        >
+      </nav>
+    </div>
+  </header>
+
+  <div class="flex">
+    <!-- Sidebar (starts hidden until JS adds .visible) -->
+    <aside class="sidebar w-64 shadow-md p-4 fade-in-left">
+      <div class="flex justify-between items-center mb-6">
+        <h1 class="text-xl font-extrabold text-teal-700 tracking-tight">
+          SYSTEMX
+        </h1>
+        <button class="md:hidden">
+          <i class="ph ph-list text-xl"></i>
+        </button>
+      </div>
+      <nav class="space-y-1 text-base">  
+        <a href="dashboard.html" class="font-bold">
+          <i class="ph ph-gauge"></i> Dashboard
+        </a>
+        <a href="users.html">
+          <i class="ph ph-users"></i> Users
+        </a>
+        <a href="leads.html">
+          <i class="ph ph-address-book"></i> Leads
+        </a>
+        <a href="orgs.html">
+          <i class="ph ph-buildings"></i> Orgs
+        </a>
+        <a href="permissions.html">
+          <i class="ph ph-lock"></i> Permissions
+        </a>
+        <a href="roles.html">
+          <i class="ph ph-briefcase"></i> Roles
+        </a>
+        <a href="role-permissions.html">
+          <i class="ph ph-sliders"></i> Role Permissions
+        </a>
+        <a href="status.html">
+          <i class="ph ph-check-circle"></i> Status
+        </a>
+        <a href="reports.html">
+          <i class="ph ph-file-text"></i> Reports
+        </a>
+        <a href="devices.html">
+          <i class="ph ph-devices"></i> User Devices
+        </a>
+        <a href="products.html">
+          <i class="ph ph-package"></i> Products
+        </a>
+      </nav>
+      <div class="mt-10">
+        <a
+          href="index.html"
+          class="inline-block bg-teal-600 text-white px-6 py-2 rounded-lg shadow hover:bg-teal-700 transition text-base font-semibold w-full text-center"
+          >← Go Back</a
+        >
+      </div>
+    </aside>
+
+    <!-- Main Content (also starts hidden until JS adds .visible) -->
+    <main class="flex-1 p-8 fade-in-up">
+      <h2 class="text-3xl font-extrabold text-teal-700 mb-8 tracking-tight">
+        Status-wise Lead Count
+      </h2>
+
+      <!-- Status Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 mb-10">
+        <div class="bg-white border rounded-2xl p-6 shadow text-center">
+          <p class="font-semibold text-gray-700 text-lg">Call Back</p>
+          <span
+            class="highlight-purple px-4 py-2 rounded text-base mt-3 inline-block font-bold"
+            >6 Leads</span
+          >
+        </div>
+        <div class="bg-white border rounded-2xl p-6 shadow text-center">
+          <p class="font-semibold text-gray-700 text-lg">Done</p>
+          <span
+            class="highlight-purple px-4 py-2 rounded text-base mt-3 inline-block font-bold"
+            >1 Lead</span
+          >
+        </div>
+        <div class="bg-white border rounded-2xl p-6 shadow text-center">
+          <p class="font-semibold text-gray-700 text-lg">Wrong Number</p>
+          <span
+            class="highlight-purple px-4 py-2 rounded text-base mt-3 inline-block font-bold"
+            >1 Lead</span
+          >
+        </div>
+        <div class="bg-white border rounded-2xl p-6 shadow text-center">
+          <p class="font-semibold text-gray-700 text-lg">Ringing</p>
+          <span
+            class="highlight-purple px-4 py-2 rounded text-base mt-3 inline-block font-bold"
+            >27 Leads</span
+          >
+        </div>
+        <div class="bg-white border rounded-2xl p-6 shadow text-center">
+          <p class="font-semibold text-gray-700 text-lg">Switch Off</p>
+          <span
+            class="highlight-purple px-4 py-2 rounded text-base mt-3 inline-block font-bold"
+            >15 Leads</span
+          >
+        </div>
+      </div>
+
+      <!-- Three Charts in a Responsive Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+        <!-- 1) Doughnut Chart for Status Distribution -->
+        <div class="bg-white rounded-2xl shadow p-6 fade-in-up">
+          <h3 class="text-xl font-semibold text-teal-700 mb-4 text-center">
+            Lead Status Distribution
+          </h3>
+          <canvas id="doughnutChart"></canvas>
+        </div>
+
+        <!-- 2) Bar Chart: Leads per Month -->
+        <div class="bg-white rounded-2xl shadow p-6 fade-in-up">
+          <h3 class="text-xl font-semibold text-teal-700 mb-4 text-center">
+            Leads Created per Month
+          </h3>
+          <canvas id="barChart"></canvas>
+        </div>
+
+        <!-- 3) Line Chart: Weekly Call Back Trend -->
+        <div class="bg-white rounded-2xl shadow p-6 fade-in-up">
+          <h3 class="text-xl font-semibold text-teal-700 mb-4 text-center">
+            Weekly Call Back Trend
+          </h3>
+          <canvas id="lineChart"></canvas>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Chart.js Scripts -->
+  <script>
+    // 1) Doughnut Chart (Status Distribution)
+    const doughnutCtx = document.getElementById('doughnutChart').getContext('2d');
+    new Chart(doughnutCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Call Back', 'Done', 'Wrong Number', 'Ringing', 'Switch Off'],
+        datasets: [
+          {
+            data: [6, 1, 1, 27, 15],
+            backgroundColor: [
+              '#5f3dc4',
+              '#a78bfa',
+              '#c084fc',
+              '#d8b4fe',
+              '#f3e8ff'
+            ],
+            borderColor: '#ffffff',
+            borderWidth: 2
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        cutout: '50%',                   // Creates the “donut” hole
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: {
+              boxWidth: 12,
+              padding: 16
+            }
+          },
+          title: {
+            display: false
+          }
+        }
+      }
+    });
+
+    // 2) Bar Chart (Leads per Month) – Dummy Data
+    const barCtx = document.getElementById('barChart').getContext('2d');
+    new Chart(barCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
+        datasets: [
+          {
+            label: 'New Leads',
+            data: [12, 18, 10, 22, 15, 25, 19, 30],
+            backgroundColor: 'rgba(79, 70, 229, 0.7)', // Tailwind indigo-600 with opacity
+            borderColor: 'rgba(79, 70, 229, 1)',
+            borderWidth: 1
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { color: '#334155' } // text-gray-700
+          },
+          y: {
+            beginAtZero: true,
+            grid: { color: 'rgba(226,232,240,0.5)' }, // gray-200 semi-transparent
+            ticks: { color: '#334155' }
+          }
+        },
+        plugins: {
+          legend: {
+            display: false
+          },
+          title: {
+            display: false
+          }
+        }
+      }
+    });
+
+    // 3) Line Chart (Weekly Call Back Trend) – Dummy Data
+    const lineCtx = document.getElementById('lineChart').getContext('2d');
+    new Chart(lineCtx, {
+      type: 'line',
+      data: {
+        labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+        datasets: [
+          {
+            label: 'Call Back Count',
+            data: [5, 8, 6, 10],
+            fill: true,
+            backgroundColor: 'rgba(16, 185, 129, 0.2)', // teal-500 @ 20% opacity
+            borderColor: 'rgba(16, 185, 129, 1)',        // teal-500
+            tension: 0.3,
+            pointRadius: 4,
+            pointBackgroundColor: 'rgba(16, 185, 129, 1)'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { color: '#334155' }
+          },
+          y: {
+            beginAtZero: true,
+            grid: { color: 'rgba(226,232,240,0.5)' },
+            ticks: { color: '#334155' }
+          }
+        },
+        plugins: {
+          legend: {
+            display: false
+          },
+          title: {
+            display: false
+          }
+        }
+      }
+    });
+  </script>
+
+  <!-- Re-add the “revealOnScroll” logic so fade-in classes actually become visible -->
+  <script>
+    function revealOnScroll() {
+      document
+        .querySelectorAll('.fade-in-left, .fade-in-right, .fade-in-up')
+        .forEach((el) => {
+          const windowHeight = window.innerHeight;
+          const elementTop = el.getBoundingClientRect().top;
+          if (elementTop < windowHeight - 60) {
+            el.classList.add('visible');
+          }
+        });
+    }
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('DOMContentLoaded', revealOnScroll);
+  </script>
+
+  <!-- Footer -->
+  <footer class="bg-white rounded-none shadow-xl p-10 mt-16 mb-0 w-full min-h-[40vh] flex flex-col justify-center items-center fade-in-up">
+    <h3 class="text-3xl font-bold text-teal-700 mb-8 flex items-center justify-center gap-3">
+      <!-- Icon: User Group -->
+      <svg xmlns="http://www.w3.org/2000/svg" class="inline w-8 h-8 text-teal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m9-7a4 4 0 11-8 0
+             4 4 0 018 0zm6 8v2a2 2 0 01-2 2h-6a2 2 0 01-2-2v-2a6 6 0 0112 0z" />
+      </svg>
+      Contact Information
+    </h3>
+    <div class="flex flex-col md:flex-row items-center justify-center gap-16 w-full max-w-3xl">
+      <div class="flex items-center gap-4 text-xl text-teal-700 mb-6 md:mb-0">
+        <!-- Icon: Phone -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-teal-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M3 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H5a2 2 0 01-2-2V5zm0 12
+               a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H5a2 2 0 01-2-2v-2zm12-12
+               a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zm0 12
+               a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+        </svg>
+        <span class="font-semibold">Phone & WhatsApp:</span>
+        <a href="tel:+919967649777" class="underline hover:text-teal-900 font-semibold"
+          >+91 9967649777</a
+        >
+      </div>
+      <div class="flex items-center gap-4 text-xl text-teal-700">
+        <!-- Icon: Mail -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-teal-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M16 12H8m8 0a4 4 0 01-8 0m8 0V8a4 4 0 00-8 0v4m8 0
+               v4a4 4 0 01-8 0v-4" />
+        </svg>
+        <span class="font-semibold">Email:</span>
+        <a href="mailto:info@systemx.co.in" class="underline hover:text-teal-900 font-semibold"
+          >info@systemx.co.in</a
+        >
+      </div>
+    </div>
+    <div class="mt-10 text-center text-gray-500 text-base w-full">
+      &copy; 2025 Systemx CRM. All rights reserved.
+    </div>
+  </footer>
+</body>
+</html>
