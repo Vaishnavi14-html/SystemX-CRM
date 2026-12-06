@@ -1,71 +1,73 @@
-# SystemX CRM — Interface Prototype
+# SystemX CRM — Customer Relationship Management Interface & Full-Stack Application
 
-SystemX CRM is a multi-page web interface project that presents a customer relationship management (CRM) workspace. The repository currently contains static HTML pages for CRM-style dashboards and administration screens.
+SystemX CRM is a CRM project that began as a multi-page HTML interface prototype. A modern React/Node.js implementation is being added incrementally, beginning with a functional lead-management workflow.
 
-## Pages included
+## Project editions
 
-- `index.html` — product/landing page
-- `admin-panel.html` — administration overview
-- `dashboard.html` — dashboard interface
-- `users.html` and `add-user.html` — user management screens
-- `leads.html` — lead-management screen
-- `orgs.html` — organisation screen
-- `permissions.html`, `roles.html`, and `role-permissions.html` — access-control interface screens
-- `status.html` — status screen
-- `reports.html` — reporting screen
-- `devices.html` — device-management screen
-- `products.html` — product screen
-- `mobile-app.html` — mobile interface overview
-- `contact.html` — contact page
+### Original interface prototype
 
-## Technology
+The repository retains its original static HTML pages for dashboard, leads, organizations, users, roles, permissions, reports, devices, and product screens.
 
-- HTML5
-- Tailwind CSS 2.2 via CDN
-- Chart.js via CDN on the dashboard
-- Phosphor Icons via CDN on interface pages
-- Inline CSS and JavaScript in the HTML documents
+**Original technologies:** HTML5, Tailwind CSS 2.2 CDN, JavaScript, Chart.js, and Phosphor Icons.
 
-## Run locally
+These pages are a front-end prototype. Their controls should not be interpreted as evidence of persistent backend operations.
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Vaishnavi14-html/SystemX-CRM.git
-   ```
-2. Open the repository folder.
-3. Open `index.html` in a browser.
+### Modern full-stack edition
 
-The current repository is static HTML. No package installation or build command is defined.
+The new `modern/` folder introduces:
 
-## Current scope and limitations
+- React 19 and Vite frontend
+- Node.js and Express REST API
+- SQLite persistence using better-sqlite3
+- Lead creation, listing, status updates, and deletion
+- API validation and parameterized SQL
+- Automated API tests
 
-This repository should currently be described as a **front-end interface prototype**, not a complete CRM platform.
+The current modern edition implements the lead pipeline slice. Authentication, organizations, role-based permissions, reporting, and multi-tenant functionality are not yet implemented.
 
-The repository tree does not contain a backend service, database schema, API implementation, authentication service, or a dedicated test suite. UI labels and controls that describe CRM operations should not be interpreted as evidence that those operations persist data or enforce permissions on a server.
+## Run the modern application
 
-A local-link review also identified references to pages that are not currently present:
+Requirements: Node.js 20+.
 
-- `add-lead.html` (linked from `leads.html`)
-- `add-org.html` (linked from `orgs.html`)
-- `add-permission.html` (linked from `permissions.html`)
-- `add-product.html` (linked from `products.html`)
-- `add-role.html` (linked from `roles.html`)
-- `add-status.html` (linked from `status.html`)
+```bash
+cd modern
+npm install
+npm run dev
+```
 
-These links should be implemented or corrected in a future change.
+- Frontend: http://127.0.0.1:5173
+- Backend API: http://127.0.0.1:4000
+- Health endpoint: http://127.0.0.1:4000/api/health
 
-## Planned improvements
+## Test and build
 
-- Repair or remove links to missing pages.
-- Separate shared CSS and JavaScript from individual HTML files.
-- Make navigation and interactive controls keyboard-accessible.
-- Add responsive navigation for smaller screens.
-- Implement a backend API and database only if the project scope requires real data persistence.
-- Add authentication and server-side role/permission enforcement before describing the project as secure or multi-user.
-- Add UI and integration tests for implemented behaviour.
+```bash
+cd modern
+npm test
+npm run build
+```
 
-## Project status
+## Repository layout
 
-**Status:** Static multi-page CRM interface prototype.
+```text
+README.md                 Project overview and setup
+*.html                    Original static CRM interface prototype
+modern/
+  client/                 React + Vite application
+  server/                 Express API, SQLite database, tests
+  README.md               Modern edition documentation
+```
 
-The screens demonstrate a CRM product concept and UI structure. Backend functionality, persistent data, and production security have not been verified or implemented in this repository.
+## Security and known limitations
+
+The modern edition is a local demo and has no authentication, authorization, audit trail, rate limiting, CSRF controls, or tenant isolation. Do not expose it publicly or store real customer data. The original static prototype also has links to some missing add-* pages; these are recorded as legacy UI limitations.
+
+## Roadmap
+
+1. **Current:** React lead pipeline, Express API, SQLite persistence, API tests.
+2. **Next:** organization and contact management, search/filtering, pagination.
+3. **Security:** authentication, role-based access control, audit logging, rate limiting.
+4. **Operations:** PostgreSQL deployment, Docker, CI, API contract documentation, and integration tests.
+5. **Analytics:** sales pipeline metrics and dashboard reporting.
+
+**Project status:** Original UI prototype retained; modern full-stack lead-management foundation under development.

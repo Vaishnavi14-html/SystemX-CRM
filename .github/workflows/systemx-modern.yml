@@ -1,0 +1,27 @@
+name: SystemX Modern CI
+on:
+  push:
+    branches: [main, "feat/**"]
+    paths: ["modern/**", ".github/workflows/systemx-modern.yml"]
+  pull_request:
+    branches: [main]
+    paths: ["modern/**", ".github/workflows/systemx-modern.yml"]
+permissions:
+  contents: read
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: modern
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        run: npm install
+      - name: Run API tests
+        run: npm test
+      - name: Build React application
+        run: npm run build
